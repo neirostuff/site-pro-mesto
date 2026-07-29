@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pro-mesto | Агентство недвижимости в Подольске — Удобный сервис подбора помещений</title>
+  <meta name="description" content="Агентство недвижимости Pro-mesto в Подольске. Удобный и понятный сервис подбора коммерческой и жилой недвижимости, аренда и продажа, расчет МАП. Умный онлайн-консультант 24/7. Звоните: 8 (800) 222-77-49.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Yandex Maps JS API Engine -->
+  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME ENGINE (Pro-mesto Style)
+       ========================================================================== */
+    :root {
+      /* Light Theme (Default) */
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #94A3B8;
+      
+      --accent: #0D9488; /* Teal / Emerald Premium */
+      --accent-hover: #0F766E;
+      --accent-light: rgba(13, 148, 136, 0.1);
+      --accent-glow: rgba(13, 148, 136, 0.25);
+      
+      --gold: #D97706;
+      --gold-light: rgba(217, 119, 6, 0.12);
+      
+      --border-color: #E2E8F0;
+      --border-focus: #CBD5E1;
+      
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --header-height: 80px;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Graphite Theme */
+      --bg-primary: #0B132B;
+      --bg-secondary: #111D37;
+      --bg-card: #162447;
+      --bg-elevated: #1F305E;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      
+      --accent: #2DD4BF;
+      --accent-hover: #14B8A6;
+      --accent-light: rgba(45, 212, 191, 0.15);
+      --accent-glow: rgba(45, 212, 191, 0.3);
+      
+      --gold: #F59E0B;
+      --gold-light: rgba(245, 158, 11, 0.2);
+      
+      --border-color: #23335A;
+      --border-focus: #334775;
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden !important;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Container Utility */
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 60px 0;
+      }
+    }
+
+    /* Headings & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 48px auto;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+    }
+
+    .btn-gold:hover {
+      background: #B45309;
+      transform: translateY(-2px);
+    }
+
+    /* Fade-in Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Winking Theme Switcher Animation */
+    @keyframes themeToggleWink {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      10% { transform: scale(1.18) rotate(-8deg); }
+      20% { transform: scale(0.92) rotate(8deg); }
+      30% { transform: scale(1.15) rotate(-4deg); }
+      40% { transform: scale(1) rotate(0deg); }
+    }
+
+    .theme-toggle {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      animation: themeToggleWink 6s infinite ease-in-out;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      animation-play-state: paused;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .header {
+      background: rgba(11, 19, 43, 0.88);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent), #0F766E);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-muted);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+      border-radius: var(--radius-full);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-phone {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+    }
+
+    .header-phone-num {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .header-phone-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-secondary);
+      z-index: 99;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-drawer.active {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-nav-link {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 992px) {
+      .nav-list, .header-phone { display: none; }
+      .mobile-menu-btn { display: block; }
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION WITH KEN BURNS SLIDER & SEARCH FILTER
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--header-height) + 40px);
+      padding-bottom: 80px;
+      overflow: hidden;
+    }
+
+    /* Fullscreen Background Slider */
+    .hero-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.1);
+      transition: opacity 1.5s ease-in-out, transform 8s ease-out;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.88) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      color: #FFFFFF;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 900px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #2DD4BF, #F59E0B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: #E2E8F0;
+      max-width: 780px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    /* Main Search Filter Block (pro-mesto core) */
+    .search-filter-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    [data-theme="dark"] .search-filter-card {
+      background: rgba(22, 36, 71, 0.95);
+      border-color: var(--border-color);
+    }
+
+    .search-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .filter-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .filter-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .search-filter-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .search-quick-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-tag {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-elevated);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quick-tag:hover, .quick-tag.active {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 34px; }
+      .hero-subtitle { font-size: 16px; }
+      .search-filter-card { padding: 20px; }
+    }
+
+    /* ==========================================================================
+       4. ONLINE CONSULTANT SPECIAL SECTION (KEY FEATURE FOR PRO-MESTO)
+       ========================================================================== */
+    .consultant-section {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.04) 0%, rgba(217, 119, 6, 0.04) 100%);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .consultant-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .consultant-info-box {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .consultant-avatar-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .consultant-avatar-lg {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .status-badge-dot {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      background: #10B981;
+      border: 3px solid var(--bg-secondary);
+      border-radius: 50%;
+    }
+
+    .consultant-meta h3 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .consultant-meta p {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .consultant-chat-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    .chat-card-header {
+      background: var(--bg-elevated);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .chat-card-body {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--bg-primary);
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      line-height: 1.5;
+      animation: msgPop 0.3s ease-out;
+    }
+
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-msg-bot {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .chat-msg-user {
+      background: var(--accent);
+      color: #FFFFFF;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .chat-options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chat-opt-btn {
+      padding: 8px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chat-opt-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .chat-card-footer {
+      padding: 16px 20px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .chat-input:focus {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 992px) {
+      .consultant-container { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       5. CATALOG SECTION (Real Estate Objects in Podolsk / MO)
+       ========================================================================== */
+    .catalog-filters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .cat-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 32px;
+    }
+
+    .object-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .object-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .object-img-wrapper {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .object-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .object-card:hover .object-img {
+      transform: scale(1.06);
+    }
+
+    .object-badge-type {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 14px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .object-badge-id {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 12px;
+      background: var(--gold);
+      color: #FFFFFF;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .object-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .object-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .object-address {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .object-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--bg-elevated);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      margin: 4px 0;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .spec-val {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .spec-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .object-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .price-main {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .price-map {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    @media (max-width: 480px) {
+      .catalog-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       6. ADVANTAGES & QUIZ CALCULATOR
+       ========================================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Quiz Calculator Block */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .quiz-opt {
+      padding: 20px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: center;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .quiz-opt:hover, .quiz-opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+
+    /* ==========================================================================
+       7. FAQ ACCORDEON
+       ========================================================================== */
+    .faq-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-question {
+      padding: 22px 28px;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: transform 0.3s ease;
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+      padding: 0 28px;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding-bottom: 22px;
+      transition: max-height 0.3s cubic-bezier(1, 0, 1, 0);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       8. CONTACTS & YANDEX MAP
+       ========================================================================== */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contacts-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-info h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 440px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    #ymap {
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (max-width: 992px) {
+      .contacts-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       9. FLOATING ONLINE CONSULTANT WIDGET (BOT IN CORNER)
+       ========================================================================== */
+    .floating-widget-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #FFFFFF;
+      padding: 14px 22px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 10px 30px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      z-index: 90;
+      transition: var(--transition);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .floating-widget-btn:hover {
+      transform: scale(1.05) translateY(-2px);
+    }
+
+    .widget-pulse {
+      width: 12px;
+      height: 12px;
+      background: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .popup-chat-window {
+      position: fixed;
+      bottom: 96px;
+      right: 28px;
+      width: 380px;
+      height: 500px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      z-index: 91;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .popup-chat-window.active {
+      display: flex;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .popup-chat-header {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .popup-chat-close {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Sticky Mobile Call Footer */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+      z-index: 80;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .mobile-sticky-inner {
+      display: flex;
+      gap: 12px;
+    }
+
+    .mobile-sticky-inner .btn {
+      flex: 1;
+      font-size: 13px;
+      padding: 12px 8px;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-sticky-bar { display: block; }
+      .floating-widget-btn { bottom: 76px; right: 16px; padding: 10px 16px; }
+      .popup-chat-window { bottom: 136px; right: 16px; width: calc(100vw - 32px); }
+    }
+
+    /* Modal Windows */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 480px;
+      padding: 32px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.3s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 30px 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h5 {
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+     1. HEADER
+     ========================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">🏢</div>
+        <div>Pro-<span>mesto</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#search" class="nav-link">Поиск объектов</a></li>
+          <li><a href="#consultant" class="nav-link">Онлайн-консультант</a></li>
+          <li><a href="#catalog" class="nav-link">Каталог</a></li>
+          <li><a href="#features" class="nav-link">О&nbsp;сервисе</a></li>
+          <li><a href="#quiz" class="nav-link">Подбор</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#contacts" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggleBtn" title="Переключить тему" aria-label="Тема">
+          🌙
+        </button>
+
+        <div class="header-phone">
+          <a href="tel:88002227749" class="header-phone-num">8 (800) 222-77-49</a>
+          <span class="header-phone-sub">Бесплатно по&nbsp;России | Подольск</span>
+        </div>
+
+        <button class="btn btn-primary" onclick="openModal('CallModal')">
+          Связаться
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Меню">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <ul class="mobile-nav-list">
+      <li><a href="#search" class="mobile-nav-link" onclick="closeMobileMenu()">Поиск объектов</a></li>
+      <li><a href="#consultant" class="mobile-nav-link" onclick="closeMobileMenu()">Онлайн-консультант</a></li>
+      <li><a href="#catalog" class="mobile-nav-link" onclick="closeMobileMenu()">Каталог помещений</a></li>
+      <li><a href="#features" class="mobile-nav-link" onclick="closeMobileMenu()">Преимущества Pro-mesto</a></li>
+      <li><a href="#quiz" class="mobile-nav-link" onclick="closeMobileMenu()">Калькулятор окупаемости</a></li>
+      <li><a href="#faq" class="mobile-nav-link" onclick="closeMobileMenu()">Вопросы и&nbsp;ответы</a></li>
+      <li><a href="#contacts" class="mobile-nav-link" onclick="closeMobileMenu()">Контакты</a></li>
+    </ul>
+    <div style="margin-top: auto;">
+      <a href="tel:88002227749" class="btn btn-primary" style="width: 100%; text-align: center;">Позвонить 8 (800) 222-77-49</a>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     2. HERO SECTION WITH KEN BURNS SLIDER & SEARCH FILTER
+     ========================================================================== -->
+  <section class="hero" id="search">
+    <!-- Fullscreen Architectural Slides (Unique Unsplash Random Architecture Seeds) -->
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80&sig=promesto1');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80&sig=promesto2');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1920&q=80&sig=promesto3');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="fade-in">
+        <span class="hero-badge">⚡ Удобный и&nbsp;понятный сервис недвижимостu</span>
+        <h1 class="hero-title">
+          Найдите своё идеальное помещение в&nbsp;<span>Подольске и&nbsp;Московской области</span>
+        </h1>
+        <p class="hero-subtitle">
+          Подборки коммерческой и&nbsp;жилой недвижимости по&nbsp;вашим параметрам, онлайн-консультации экспертов 24/7, подробный расчёт МАП (месячного арендного потока) и&nbsp;полное сопровождение сделок.
+        </p>
+      </div>
+
+      <!-- Main Search Filter Card (as requested in Pro-mesto specs) -->
+      <div class="search-filter-card fade-in">
+        <form id="heroFilterForm" onsubmit="event.preventDefault(); filterCatalog();">
+          <div class="search-filter-grid">
+            
+            <div class="filter-group">
+              <label class="filter-label">Город / Район</label>
+              <select class="filter-control" id="filterCity">
+                <option value="all">Все локации</option>
+                <option value="Подольск" selected>Подольск</option>
+                <option value="Климовск">Климовск</option>
+                <option value="Щербинка">Щербинка</option>
+                <option value="Москва">Москва и&nbsp;Новая Москва</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Тип сделки</label>
+              <select class="filter-control" id="filterDeal">
+                <option value="all">Любой тип</option>
+                <option value="Аренда" selected>Аренда</option>
+                <option value="Продажа">Продажа</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Тип объекта</label>
+              <select class="filter-control" id="filterType">
+                <option value="all">Все типы</option>
+                <option value="Торговое">Торговое помещение</option>
+                <option value="Офис">Офисный блок</option>
+                <option value="Склад">Склад / ПСН</option>
+                <option value="Жилая">Жилая недвижимость</option>
+                <option value="Участок">Земельный участок</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Стоимость (₽)</label>
+              <input type="text" class="filter-control" id="filterPrice" placeholder="до 500 000 ₽">
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Размер МАП (руб./мес)</label>
+              <input type="text" class="filter-control" id="filterMAP" placeholder="Напр. 150 000 ₽">
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">№ объекта</label>
+              <input type="text" class="filter-control" id="filterId" placeholder="Напр. #PM-102">
+            </div>
+
+          </div>
+
+          <div class="search-filter-bottom">
+            <div class="search-quick-tags">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">Быстрый выбор:</span>
+              <span class="quick-tag active" onclick="setQuickFilter('all')">Все варианты</span>
+              <span class="quick-tag" onclick="setQuickFilter('торговля')">Торговые 1-я линия</span>
+              <span class="quick-tag" onclick="setQuickFilter('офисы')">Офисы Подольска</span>
+              <span class="quick-tag" onclick="setQuickFilter('мап')">Высокий МАП</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding: 14px 32px;">
+              🔍 Найти подходящие варианты
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     3. ONLINE CONSULTANT SPECIAL SECTION (PRO-MESTO MAIN FOCUS)
+     ========================================================================== -->
+  <section class="section-padding consultant-section" id="consultant">
+    <div class="container">
+      <div class="consultant-container">
+        
+        <div class="consultant-info-box fade-in">
+          <span class="badge">🤖 Главная фишка Pro-mesto</span>
+          <h2 class="section-title">
+            Интерактивный Онлайн-Консультант Pro-mesto
+          </h2>
+          <p style="font-size: 17px; color: var(--text-muted);">
+            Не нашли то, что искали в&nbsp;каталоге? Наш онлайн-помощник проанализирует ваши требования, подберёт объект по&nbsp;желаемому МАП, трафику или локации в&nbsp;Подольске и&nbsp;составит свежую подборку за&nbsp;1&nbsp;минуту!
+          </p>
+
+          <div class="consultant-avatar-group">
+            <div class="consultant-avatar-lg">
+              👨‍💼
+              <div class="status-badge-dot" title="Онлайн сейчас"></div>
+            </div>
+            <div class="consultant-meta">
+              <h3>Александр Громов</h3>
+              <p>Ведущий эксперт по&nbsp;недвижимости Pro-mesto</p>
+              <span style="font-size: 13px; color: var(--text-subtle);">● Ответ за 15 секунд в онлайн-чате</span>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px;">
+            <button class="btn btn-gold" onclick="triggerBotQuestion('Хочу рассчитать МАП помещения')">
+              📊 Рассчитать МАП
+            </button>
+            <button class="btn btn-secondary" onclick="triggerBotQuestion('Нужно торговое помещение в Подольске')">
+              🏪 Найти торговую точку
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive AI Chat Interface -->
+        <div class="consultant-chat-card fade-in">
+          <div class="chat-card-header">
+            <div class="chat-card-title">
+              <span style="width: 10px; height: 10px; background: #10B981; border-radius: 50%;"></span>
+              Онлайн-консультант Pro-mesto (Подольск)
+            </div>
+            <span style="font-size: 12px; color: var(--text-muted);">24/7 Подбор</span>
+          </div>
+
+          <div class="chat-card-body" id="sectionChatBody">
+            <div class="chat-msg chat-msg-bot">
+              Здравствуйте! 👋 Я онлайн-консультант агентства Pro-mesto. Какая недвижимость вас интересует в&nbsp;Подольске или МО?
+            </div>
+            
+            <div class="chat-options-grid" id="chatInitialOptions">
+              <button class="chat-opt-btn" onclick="sendQuickReply('Аренда коммерческой недвижимости')">🏢 Аренда коммерции</button>
+              <button class="chat-opt-btn" onclick="sendQuickReply('Покупка торгового помещения')">🏪 Купить помещение</button>
+              <button class="chat-opt-btn" onclick="sendQuickReply('Расчёт арендного потока (МАП)')">📈 Расчёт МАП</button>
+              <button class="chat-opt-btn" onclick="sendQuickReply('Жилая недвижимость в Подольске')">🏠 Жилая недвижимость</button>
+            </div>
+          </div>
+
+          <div class="chat-card-footer">
+            <input type="text" class="chat-input" id="sectionChatInput" placeholder="Напишите ваш вопрос или параметры..." onkeypress="if(event.key==='Enter') sendSectionChatMessage()">
+            <button class="btn btn-primary" style="padding: 12px 18px;" onclick="sendSectionChatMessage()">
+              Отправить
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     4. CATALOG OF OBJECTS
+     ========================================================================== -->
+  <section class="section-padding" id="catalog">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="badge">🔥 Актуальная база</span>
+        <h2 class="section-title">Подборки объектов по&nbsp;интересующим параметрам</h2>
+        <p class="section-subtitle">
+          Прямые предложения от&nbsp;собственников в&nbsp;Подольске и&nbsp;ближайшем Подмосковье с&nbsp;указанием окупаемости и&nbsp;МАП.
+        </p>
+      </div>
+
+      <div class="catalog-filters fade-in">
+        <button class="cat-btn active" onclick="filterCatalogCategory('all', this)">Все объекты</button>
+        <button class="cat-btn" onclick="filterCatalogCategory('Торговое', this)">Торговые помещения</button>
+        <button class="cat-btn" onclick="filterCatalogCategory('Офис', this)">Офисы</button>
+        <button class="cat-btn" onclick="filterCatalogCategory('Склад', this)">Склады / ПСН</button>
+        <button class="cat-btn" onclick="filterCatalogCategory('Жилая', this)">Жилая</button>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid">
+        <!-- Object Card 1 -->
+        <div class="object-card fade-in" data-type="Торговое" data-deal="Аренда" data-city="Подольск">
+          <div class="object-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1555636222-cae831e670b3?auto=format&fit=crop&w=800&q=80&sig=obj1" alt="Торговое помещение" class="object-img">
+            <span class="object-badge-type">Аренда • Торговое</span>
+            <span class="object-badge-id">#PM-1042</span>
+          </div>
+          <div class="object-body">
+            <h3 class="object-title">Торговое помещение 145&nbsp;м² на&nbsp;первой линии</h3>
+            <p class="object-address">📍 г. Подольск, ул. Кирова, д. 42</p>
+            <div class="object-specs">
+              <div class="spec-item">
+                <span class="spec-val">145 м²</span>
+                <span class="spec-lbl">Площадь</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">1 этаж</span>
+                <span class="spec-lbl">Этаж</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">40 кВт</span>
+                <span class="spec-lbl">Мощность</span>
+              </div>
+            </div>
+            <div class="object-price-row">
+              <div>
+                <div class="price-main">210 000 ₽/мес</div>
+                <div class="price-map">МАП: 210 000 ₽</div>
+              </div>
+              <button class="btn btn-secondary" style="padding: 10px 16px;" onclick="openObjectModal('#PM-1042', 'Торговое помещение 145 м² (Подольск)')">
+                Подробнее
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Object Card 2 -->
+        <div class="object-card fade-in" data-type="Офис" data-deal="Аренда" data-city="Подольск">
+          <div class="object-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80&sig=obj2" alt="Офисный блок" class="object-img">
+            <span class="object-badge-type">Аренда • Офис</span>
+            <span class="object-badge-id">#PM-1088</span>
+          </div>
+          <div class="object-body">
+            <h3 class="object-title">Современный офисный блок в&nbsp;БЦ «Подольск»</h3>
+            <p class="object-address">📍 г. Подольск, Революционный проспект, д. 18</p>
+            <div class="object-specs">
+              <div class="spec-item">
+                <span class="spec-val">88 м²</span>
+                <span class="spec-lbl">Площадь</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">3 этаж</span>
+                <span class="spec-lbl">Этаж</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">Паркинг</span>
+                <span class="spec-lbl">Опция</span>
+              </div>
+            </div>
+            <div class="object-price-row">
+              <div>
+                <div class="price-main">95 000 ₽/мес</div>
+                <div class="price-map">МАП: 95 000 ₽</div>
+              </div>
+              <button class="btn btn-secondary" style="padding: 10px 16px;" onclick="openObjectModal('#PM-1088', 'Офисный блок 88 м² (Подольск)')">
+                Подробнее
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Object Card 3 -->
+        <div class="object-card fade-in" data-type="Склад" data-deal="Аренда" data-city="Климовск">
+          <div class="object-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80&sig=obj3" alt="Складской комплекс" class="object-img">
+            <span class="object-badge-type">Аренда • Склад / ПСН</span>
+            <span class="object-badge-id">#PM-1120</span>
+          </div>
+          <div class="object-body">
+            <h3 class="object-title">Складской комплекс свободного назначения ПСН</h3>
+            <p class="object-address">📍 г. Подольск (мкр. Климовск), Индустриальная ул.</p>
+            <div class="object-specs">
+              <div class="spec-item">
+                <span class="spec-val">520 м²</span>
+                <span class="spec-lbl">Площадь</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">6.5 м</span>
+                <span class="spec-lbl">Потолки</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">Охрана</span>
+                <span class="spec-lbl">24/7</span>
+              </div>
+            </div>
+            <div class="object-price-row">
+              <div>
+                <div class="price-main">340 000 ₽/мес</div>
+                <div class="price-map">МАП: 340 000 ₽</div>
+              </div>
+              <button class="btn btn-secondary" style="padding: 10px 16px;" onclick="openObjectModal('#PM-1120', 'Складской комплекс 520 м² (Климовск)')">
+                Подробнее
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Object Card 4 -->
+        <div class="object-card fade-in" data-type="Торговое" data-deal="Продажа" data-city="Подольск">
+          <div class="object-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80&sig=obj4" alt="Готовый арендный бизнес" class="object-img">
+            <span class="object-badge-type">Продажа • ГАБ</span>
+            <span class="object-badge-id">#PM-2050</span>
+          </div>
+          <div class="object-body">
+            <h3 class="object-title">Готовый арендный бизнес с сетевым арендатором</h3>
+            <p class="object-address">📍 г. Подольск, проспект Ленина, д. 107</p>
+            <div class="object-specs">
+              <div class="spec-item">
+                <span class="spec-val">210 м²</span>
+                <span class="spec-lbl">Площадь</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">9.5 лет</span>
+                <span class="spec-lbl">Окупаемость</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">Сетевик</span>
+                <span class="spec-lbl">Арендатор</span>
+              </div>
+            </div>
+            <div class="object-price-row">
+              <div>
+                <div class="price-main">38 500 000 ₽</div>
+                <div class="price-map">МАП: 340 000 ₽/мес</div>
+              </div>
+              <button class="btn btn-secondary" style="padding: 10px 16px;" onclick="openObjectModal('#PM-2050', 'ГАБ 210 м² (Подольск)')">
+                Подробнее
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Object Card 5 -->
+        <div class="object-card fade-in" data-type="Жилая" data-deal="Продажа" data-city="Подольск">
+          <div class="object-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80&sig=obj5" alt="Квартира в Подольске" class="object-img">
+            <span class="object-badge-type">Продажа • Квартира</span>
+            <span class="object-badge-id">#PM-3012</span>
+          </div>
+          <div class="object-body">
+            <h3 class="object-title">3-комнатная квартира с&nbsp;дизайнерским ремонтом</h3>
+            <p class="object-address">📍 г. Подольск, ул. Свердлова, д. 26</p>
+            <div class="object-specs">
+              <div class="spec-item">
+                <span class="spec-val">76 м²</span>
+                <span class="spec-lbl">Площадь</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">7/14</span>
+                <span class="spec-lbl">Этаж</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">Евро</span>
+                <span class="spec-lbl">Ремонт</span>
+              </div>
+            </div>
+            <div class="object-price-row">
+              <div>
+                <div class="price-main">12 800 000 ₽</div>
+                <div class="price-map">Под ипотеку</div>
+              </div>
+              <button class="btn btn-secondary" style="padding: 10px 16px;" onclick="openObjectModal('#PM-3012', '3-к квартира 76 м² (Подольск)')">
+                Подробнее
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Object Card 6 -->
+        <div class="object-card fade-in" data-type="Офис" data-deal="Продажа" data-city="Щербинка">
+          <div class="object-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80&sig=obj6" alt="Офисное здание" class="object-img">
+            <span class="object-badge-type">Продажа • Офисное особняк</span>
+            <span class="object-badge-id">#PM-2090</span>
+          </div>
+          <div class="object-body">
+            <h3 class="object-title">Отдельно стоящее здание под&nbsp;офис или&nbsp;клинику</h3>
+            <p class="object-address">📍 г. Щербинка (рядом с Подольском)</p>
+            <div class="object-specs">
+              <div class="spec-item">
+                <span class="spec-val">380 м²</span>
+                <span class="spec-lbl">Площадь</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">2 этажа</span>
+                <span class="spec-lbl">Этажность</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">Земля</span>
+                <span class="spec-lbl">В собств.</span>
+              </div>
+            </div>
+            <div class="object-price-row">
+              <div>
+                <div class="price-main">45 000 000 ₽</div>
+                <div class="price-map">МАП: 450 000 ₽/мес</div>
+              </div>
+              <button class="btn btn-secondary" style="padding: 10px 16px;" onclick="openObjectModal('#PM-2090', 'ОСЗ 380 м² (Щербинка)')">
+                Подробнее
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     5. ADVANTAGES & WHY PRO-MESTO
+     ========================================================================== -->
+  <section class="section-padding" id="features" style="background: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="badge">💎 Прозрачный сервис</span>
+        <h2 class="section-title">Предлагаем для вас удобный и&nbsp;понятный сервис</h2>
+        <p class="section-subtitle">
+          Мы убрали всю бюрократию и&nbsp;сложности в&nbsp;работе с&nbsp;недвижимостью в&nbsp;Подольске, создав быстрый и&nbsp;технологичный инструмент.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🔍</div>
+          <h3 class="feature-title">Точный подбор по&nbsp;МАП</h3>
+          <p class="feature-desc">
+            Просчитываем потенциальный месячный арендный поток и&nbsp;трафик пешеходов для каждого торгового и&nbsp;офисного объекта.
+          </p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🤖</div>
+          <h3 class="feature-title">Онлайн-консультант 24/7</h3>
+          <p class="feature-desc">
+            Задайте вопрос в&nbsp;онлайн-чате прямо на&nbsp;сайте — умный помощник подберет объекты за&nbsp;секунды и&nbsp;свяжет с&nbsp;экспертом.
+          </p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">⚖️</div>
+          <h3 class="feature-title">Юридическая проверка</h3>
+          <p class="feature-desc">
+            Каждый объект базы Pro-mesto проходит аудит документов, проверку на&nbsp;обременения и&nbsp;чистоту права собственности.
+          </p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🤝</div>
+          <h3 class="feature-title">Прямые контакты собственников</h3>
+          <p class="feature-desc">
+            Без лишних посредников. Организуем показы помещения в&nbsp;день обращения по&nbsp;всему Подольску и&nbsp;югу МО.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     6. QUIZ CALCULATOR (SELECTION STEP BY STEP)
+     ========================================================================== -->
+  <section class="section-padding" id="quiz">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="badge">🧮 Онлайн Калькулятор</span>
+        <h2 class="section-title">Подберите помещение за&nbsp;4 простые шага</h2>
+        <p class="section-subtitle">
+          Пройдите экспресс-тест и&nbsp;получите 3 подходящих варианта с&nbsp;расчётом стоимости и&nbsp;МАП прямо в&nbsp;WhatsApp или&nbsp;Telegram.
+        </p>
+      </div>
+
+      <div class="quiz-card fade-in" id="quizContainer">
+        <!-- Step 1 -->
+        <div class="quiz-step active" id="quizStep1">
+          <h3 style="font-size: 22px; font-weight: 800; text-align: center;">Шаг 1 из 3: Какая цель вашего поиска?</h3>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectQuizOpt(this, 'Аренда под бизнес')">🏢 Снять помещение в аренду</div>
+            <div class="quiz-opt" onclick="selectQuizOpt(this, 'Покупка для себя')">🔑 Купить недвижимость</div>
+            <div class="quiz-opt" onclick="selectQuizOpt(this, 'Инвестиция в ГАБ')">📈 Инвестировать в ГАБ (МАП)</div>
+            <div class="quiz-opt" onclick="selectQuizOpt(this, 'Сдать свой объект')">📢 Сдать / Продать свой объект</div>
+          </div>
+          <div class="quiz-nav">
+            <div></div>
+            <button class="btn btn-primary" onclick="nextQuizStep(2)">Далее →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="quiz-step" id="quizStep2">
+          <h3 style="font-size: 22px; font-weight: 800; text-align: center;">Шаг 2 из 3: Какая необходима площадь?</h3>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectQuizOpt(this, 'До 50 кв.м')">Компактное (до 50 м²)</div>
+            <div class="quiz-opt" onclick="selectQuizOpt(this, '50 - 150 кв.м')">Среднее (50 - 150 м²)</div>
+            <div class="quiz-opt" onclick="selectQuizOpt(this, '150 - 500 кв.м')">Крупное (150 - 500 м²)</div>
+            <div class="quiz-opt" onclick="selectQuizOpt(this, 'Свыше 500 кв.м')">Склад/ПСН (от 500 м²)</div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn-secondary" onclick="nextQuizStep(1)">← Назад</button>
+            <button class="btn btn-primary" onclick="nextQuizStep(3)">Далее →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 (Final Lead Form) -->
+        <div class="quiz-step" id="quizStep3">
+          <h3 style="font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 12px;">Отлично! Отправим варианты и расчёт МАП</h3>
+          <p style="text-align: center; color: var(--text-muted); margin-bottom: 24px;">Укажите номер телефона, и эксперт Pro-mesto пришлет подборку с планировками.</p>
+
+          <form onsubmit="event.preventDefault(); submitQuiz();" style="max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+            <input type="text" class="filter-control" placeholder="Ваше имя" required>
+            <input type="tel" class="filter-control" placeholder="+7 (___) ___-__-__" required>
+            <button type="submit" class="btn btn-gold" style="width: 100%; padding: 16px;">
+              🚀 Получить 3 варианта и расчёт МАП
+            </button>
+          </form>
+          
+          <div class="quiz-nav" style="margin-top: 20px;">
+            <button class="btn btn-secondary" onclick="nextQuizStep(2)">← Назад</button>
+          </div>
+        </div>
+
+        <!-- Result message -->
+        <div class="quiz-step" id="quizStepDone" style="text-align: center; padding: 20px 0;">
+          <div style="font-size: 54px; margin-bottom: 16px;">🎉</div>
+          <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 12px;">Заявка успешно отправлена!</h3>
+          <p style="color: var(--text-muted); font-size: 16px;">Наш онлайн-консультант свяжется с вами в течение 5 минут с готовыми объектами.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     7. FAQ SECTION
+     ========================================================================== -->
+  <section class="section-padding" id="faq" style="background: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="badge">❓ Ответы на вопросы</span>
+        <h2 class="section-title">Вопросы и&nbsp;ответы</h2>
+        <p class="section-subtitle">
+          Всё, что вам нужно знать о&nbsp;сервисе подбора помещений, расчёте МАП и&nbsp;работе онлайн-консультанта.
+        </p>
+      </div>
+
+      <div class="faq-list fade-in">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Как работает онлайн-консультант на&nbsp;сайте Pro-mesto?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Онлайн-консультант Pro-mesto работает в&nbsp;режиме реального времени. Вы можете задать параметры нужного помещения (площадь, назначение, локацию в&nbsp;Подольске, бюджет), и&nbsp;система за&nbsp;считанные секунды сформирует подборку из&nbsp;нашей актуальной базы или передаст запрос дежурному риелтору.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Что такое МАП и&nbsp;как вы его рассчитываете?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            МАП — это Месячный Арендный Поток. Для инвесторов и&nbsp;собственников коммерческой недвижимости в&nbsp;Подольске мы рассчитываем реальную доходность объекта с&nbsp;учетом трафика, арендных ставок соседних помещений и&nbsp;прогноза окупаемости.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>В каких городах вы подбираете недвижимость?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Наш ключевой регион — Подольск, а&nbsp;также микрорайон Климовск, Щербинка, Новая Москва и&nbsp;южные направления Московской области.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Берется ли комиссия с арендаторов помещений?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            По большинству объектов коммерческой недвижимости в&nbsp;нашей базе комиссия для арендатора составляет 0%, так как мы работаем напрямую по&nbsp;договорам с&nbsp;собственниками.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Как выставить свое помещение в каталог Pro-mesto?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Вы можете оставить заявку через онлайн-консультанта на&nbsp;сайте или позвонить по&nbsp;телефону 8 (800) 222-77-49. Наш специалист выедет на&nbsp;объект, сделает профессиональные фото, произведет расчет МАП и&nbsp;разместит объект в&nbsp;сервисе.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     8. CONTACTS & YANDEX MAP
+     ========================================================================== -->
+  <section class="section-padding" id="contacts">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="badge">📍 Локация и контакты</span>
+        <h2 class="section-title">Ждём вас в&nbsp;нашем офисе</h2>
+        <p class="section-subtitle">
+          Свяжитесь с&nbsp;нами удобным способом или приходите на&nbsp;личную консультацию по&nbsp;недвижимости в&nbsp;Подольске.
+        </p>
+      </div>
+
+      <div class="contacts-grid fade-in">
+        <div class="contacts-card">
+          <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 24px;">Агентство недвижимости Pro-mesto</h3>
+
+          <div class="contact-item-row">
+            <div class="contact-icon">📍</div>
+            <div class="contact-info">
+              <h4>Адрес офиса:</h4>
+              <p>Московская область, г. Подольск, ул. Кирова, д. 42 (Central Office)</p>
+            </div>
+          </div>
+
+          <div class="contact-item-row">
+            <div class="contact-icon">📞</div>
+            <div class="contact-info">
+              <h4>Телефон горячей линии:</h4>
+              <p><a href="tel:88002227749" style="font-weight: 800; color: var(--accent);">8 (800) 222-77-49</a> (Бесплатно по РФ)</p>
+            </div>
+          </div>
+
+          <div class="contact-item-row">
+            <div class="contact-icon">💬</div>
+            <div class="contact-info">
+              <h4>Онлайн-консультант:</h4>
+              <p>Доступен на сайте 24/7 или в мессенджерах</p>
+            </div>
+          </div>
+
+          <div class="contact-item-row">
+            <div class="contact-icon">⏰</div>
+            <div class="contact-info">
+              <h4>Режим работы:</h4>
+              <p>Пн-Пт: 09:00 - 20:00 | Сб-Вс: 10:00 - 18:00 (Консультант онлайн без выходных)</p>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="openModal('CallModal')">
+            Заказать обратный звонок
+          </button>
+        </div>
+
+        <!-- Interactive Yandex Map Engine -->
+        <div class="map-container">
+          <div id="ymap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     9. FLOATING ONLINE CONSULTANT BOT & CHAT POPUP
+     ========================================================================== -->
+  <!-- Corner Button -->
+  <div class="floating-widget-btn" onclick="togglePopupChat()">
+    <div class="widget-pulse"></div>
+    <span style="font-size: 20px;">💬</span>
+    <span style="font-weight: 700; font-size: 14px;">Онлайн-консультант</span>
+  </div>
+
+  <!-- Popup Chat Window -->
+  <div class="popup-chat-window" id="popupChatWindow">
+    <div class="popup-chat-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 22px;">👨‍💼</span>
+        <div>
+          <div style="font-weight: 800; font-size: 14px;">Консультант Pro-mesto</div>
+          <div style="font-size: 11px; opacity: 0.9;">● В сети | Подольск</div>
+        </div>
+      </div>
+      <button class="popup-chat-close" onclick="togglePopupChat()">✕</button>
+    </div>
+
+    <div class="chat-card-body" id="popupChatBody">
+      <div class="chat-msg chat-msg-bot">
+        Приветствую! Я виртуальный ассистент Pro-mesto. Помочь вам подобрать помещение в Подольске или рассчитать МАП?
+      </div>
+      <div class="chat-options-grid">
+        <button class="chat-opt-btn" onclick="sendPopupReply('Подберите помещение в Подольске')">🏢 Подобрать объект</button>
+        <button class="chat-opt-btn" onclick="sendPopupReply('Хочу узнать стоимость МАП')">📊 Узнать МАП</button>
+        <button class="chat-opt-btn" onclick="sendPopupReply('Связаться в WhatsApp')">📲 WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="chat-card-footer">
+      <input type="text" class="chat-input" id="popupChatInput" placeholder="Задайте вопрос..." onkeypress="if(event.key==='Enter') sendPopupChatMessage()">
+      <button class="btn btn-primary" style="padding: 10px 14px;" onclick="sendPopupChatMessage()">➔</button>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-sticky-bar">
+    <div class="mobile-sticky-inner">
+      <a href="tel:88002227749" class="btn btn-primary">📞 8 (800) 222-77-49</a>
+      <button class="btn btn-gold" onclick="togglePopupChat()">💬 Чат онлайн</button>
+    </div>
+  </div>
+
+  <!-- Modal Window -->
+  <div class="modal-overlay" id="CallModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('CallModal')">✕</button>
+      <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 12px; text-align: center;">Заказать звонок</h3>
+      <p style="color: var(--text-muted); text-align: center; margin-bottom: 24px; font-size: 14px;">
+        Оставьте номер, и экспeрт Pro-mesto перезвонит вам в&nbsp;течение 3 минут!
+      </p>
+      <form onsubmit="event.preventDefault(); alert('Спасибо! Мы перезвоним вам в течение 3 минут.'); closeModal('CallModal');">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <input type="text" class="filter-control" placeholder="Ваше имя" required>
+          <input type="tel" class="filter-control" placeholder="+7 (___) ___-__-__" required>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+            Жду звонка
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Object Detail Modal -->
+  <div class="modal-overlay" id="ObjectModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('ObjectModal')">✕</button>
+      <span class="badge" id="modalObjBadge">#PM-1000</span>
+      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 12px;" id="modalObjTitle">Название объекта</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;" id="modalObjDesc">
+        Детальная информация по объекту. Для записи на просмотр и получения полного пакета документов оставьте контакты.
+      </p>
+      <form onsubmit="event.preventDefault(); alert('Спасибо! Заявка на просмотр принята.'); closeModal('ObjectModal');">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <input type="text" class="filter-control" placeholder="Ваше имя" required>
+          <input type="tel" class="filter-control" placeholder="+7 (___) ___-__-__" required>
+          <button type="submit" class="btn btn-gold" style="width: 100%; padding: 14px;">
+            Запросить просмотр и документы
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     10. FOOTER
+     ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo" style="margin-bottom: 16px; display: inline-flex;">
+            <div class="logo-icon">🏢</div>
+            <div style="color: var(--text-main);">Pro-<span>mesto</span></div>
+          </a>
+          <p style="margin-bottom: 16px; max-width: 320px;">
+            Агентство недвижимости Pro-mesto в&nbsp;Подольске. Удобный и&nbsp;понятный сервис подбора коммерческих и&nbsp;жилых помещений с&nbsp;расчетом МАП.
+          </p>
+          <p style="font-size: 13px;">© 2026 Pro-mesto. Все права защищены.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Разделы</h5>
+          <ul class="footer-links">
+            <li><a href="#search">Поиск помещений</a></li>
+            <li><a href="#consultant">Онлайн-консультант</a></li>
+            <li><a href="#catalog">Каталог объектов</a></li>
+            <li><a href="#features">О сервисе</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Услуги</h5>
+          <ul class="footer-links">
+            <li><a href="#consultant">Аренда коммерции</a></li>
+            <li><a href="#quiz">Продажа ГАБ</a></li>
+            <li><a href="#consultant">Расчёт МАП</a></li>
+            <li><a href="#contacts">Оценка объектов</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Контакты</h5>
+          <ul class="footer-links">
+            <li>📍 г. Подольск, ул. Кирова, д. 42</li>
+            <li>📞 <a href="tel:88002227749" style="color: var(--accent); font-weight: 700;">8 (800) 222-77-49</a></li>
+            <li>✉️ info@pro-mesto.ru</li>
+            <li>🌐 pro-mesto.ru</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Подольск • Климовск • Щербинка • Москва</span>
+        <span style="font-size: 13px;">Информация на сайте не является публичной офертой</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+     11. JAVASCRIPT LOGIC
+     ========================================================================== -->
+  <script>
+    /* 1. Theme Engine & Winking Switcher */
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    
+    // Init stored theme or default light
+    const currentTheme = localStorage.getItem('promesto_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    updateThemeIcon(currentTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      let theme = document.documentElement.getAttribute('data-theme');
+      let newTheme = (theme === 'dark') ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('promesto_theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      themeToggleBtn.textContent = (theme === 'dark') ? '☀️' : '🌙';
+    }
+
+    /* 2. Mobile Menu Toggle */
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('active');
+    });
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('active');
+    }
+
+    /* 3. Background Hero Slider with Ken Burns Effect */
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    let currentSlideIndex = 0;
+
+    function nextHeroSlide() {
+      heroSlides[currentSlideIndex].classList.remove('active');
+      currentSlideIndex = (currentSlideIndex + 1) % heroSlides.length;
+      heroSlides[currentSlideIndex].classList.add('active');
+    }
+    setInterval(nextHeroSlide, 6000);
+
+    /* 4. Filter Catalog Logic */
+    function filterCatalog() {
+      const city = document.getElementById('filterCity').value;
+      const type = document.getElementById('filterType').value;
+      const cards = document.querySelectorAll('.object-card');
+
+      cards.forEach(card => {
+        let matchesCity = (city === 'all' || card.dataset.city === city);
+        let matchesType = (type === 'all' || card.dataset.type === type);
+        
+        if (matchesCity && matchesType) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setQuickFilter(tag) {
+      document.querySelectorAll('.quick-tag').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (tag === 'торговля') {
+        document.getElementById('filterType').value = 'Торговое';
+      } else if (tag === 'офисы') {
+        document.getElementById('filterType').value = 'Офис';
+      } else {
+        document.getElementById('filterType').value = 'all';
+      }
+      filterCatalog();
+    }
+
+    function filterCatalogCategory(category, btnElement) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const cards = document.querySelectorAll('.object-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.type === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    /* 5. Online Consultant Section Chat Logic */
+    function sendSectionChatMessage() {
+      const input = document.getElementById('sectionChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage('sectionChatBody', text, 'user');
+      input.value = '';
+
+      setTimeout(() => {
+        botReplySection(text);
+      }, 700);
+    }
+
+    function sendQuickReply(replyText) {
+      appendMessage('sectionChatBody', replyText, 'user');
+      const options = document.getElementById('chatInitialOptions');
+      if (options) options.style.display = 'none';
+
+      setTimeout(() => {
+        botReplySection(replyText);
+      }, 700);
+    }
+
+    function triggerBotQuestion(qText) {
+      document.getElementById('consultant').scrollIntoView({ behavior: 'smooth' });
+      sendQuickReply(qText);
+    }
+
+    function botReplySection(userMsg) {
+      let reply = "";
+      let msgLower = userMsg.toLowerCase();
+
+      if (msgLower.includes("мап") || msgLower.includes("расчёт") || msgLower.includes("арендного")) {
+        reply = "Отлично! Для расчета МАП (месячного арендного потока) в Подольске укажите площадь объекта и текущую ставку. Или хотите, чтобы наш эксперт подготовил бесплатный финансовый аудит?";
+      } else if (msgLower.includes("торгов") || msgLower.includes("аренда") || msgLower.includes("коммерч")) {
+        reply = "У нас есть 14 свежих торговых площадок на 1-й линии в Подольске с высокими пешеходными потоками (от 120 до 350 кв.м). На какой бюджет вы рассчитываете?";
+      } else if (msgLower.includes("жилая") || msgLower.includes("квартир")) {
+        reply = "По жилой недвижимости в Подольске в нашей базе доступно более 40 проверенных квартир в новостройках и вторичном фонде. Оставьте ваш телефон, пришлем варианты!";
+      } else {
+        reply = `Принято! Отличный запрос по параметрам "${userMsg}". В базе Pro-mesto есть 3 подходящих объекта в Подольске. Оставьте телефон, и я вышлю планировки прямо в WhatsApp!`;
+      }
+
+      appendMessage('sectionChatBody', reply, 'bot');
+    }
+
+    function appendMessage(containerId, text, sender) {
+      const container = document.getElementById(containerId);
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `chat-msg chat-msg-${sender}`;
+      msgDiv.textContent = text;
+      container.appendChild(msgDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    /* 6. Floating Corner Chat Widget Logic */
+    function togglePopupChat() {
+      const pop = document.getElementById('popupChatWindow');
+      pop.classList.toggle('active');
+    }
+
+    function sendPopupChatMessage() {
+      const input = document.getElementById('popupChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage('popupChatBody', text, 'user');
+      input.value = '';
+
+      setTimeout(() => {
+        appendMessage('popupChatBody', `Спасибо за вопрос! Эксперт Pro-mesto свяжется с вами по вопросу: "${text}". Оставьте телефон для связи.`, 'bot');
+      }, 700);
+    }
+
+    function sendPopupReply(text) {
+      appendMessage('popupChatBody', text, 'user');
+      setTimeout(() => {
+        appendMessage('popupChatBody', `Принято! По подбору "${text}" в Подольске у нас есть несколько вариантов. Введите ваш телефон ниже или позвоните 8 (800) 222-77-49.`, 'bot');
+      }, 700);
+    }
+
+    /* 7. Quiz Calculator Steps */
+    let selectedQuizAnswers = {};
+
+    function selectQuizOpt(element, val) {
+      const parent = element.parentElement;
+      parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedQuizAnswers[val] = true;
+    }
+
+    function nextQuizStep(stepNum) {
+      document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('quizStep' + stepNum).classList.add('active');
+    }
+
+    function submitQuiz() {
+      document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('quizStepDone').classList.add('active');
+    }
+
+    /* 8. FAQ Accordion Toggle */
+    function toggleFaq(itemElement) {
+      itemElement.classList.toggle('active');
+    }
+
+    /* 9. Modal Controls */
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function openObjectModal(objId, objName) {
+      document.getElementById('modalObjBadge').textContent = objId;
+      document.getElementById('modalObjTitle').textContent = objName;
+      openModal('ObjectModal');
+    }
+
+    /* 10. Scroll Animations (IntersectionObserver) */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    /* 11. Yandex Maps Integration (Podolsk Location) */
+    ymaps.ready(initMap);
+
+    function initMap() {
+      const map = new ymaps.Map("ymap", {
+        center: [55.431245, 37.545766], // Podolsk Center / Kirova str
+        zoom: 14,
+        controls: ['zoomControl', 'fullscreenControl']
+      });
+
+      const placemark = new ymaps.Placemark([55.431245, 37.545766], {
+        balloonContentHeader: "<strong>Pro-mesto</strong>",
+        balloonContentBody: "Агентство недвижимости Pro-mesto<br>г. Подольск, ул. Кирова, д. 42<br>Тел: 8 (800) 222-77-49",
+        hintContent: "Pro-mesto в Подольске"
+      }, {
+        preset: 'islands#tealIcon'
+      });
+
+      map.geoObjects.add(placemark);
+    }
+  </script>
+</body>
+</html>
